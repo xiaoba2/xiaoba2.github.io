@@ -1,0 +1,22 @@
+<div class="row">
+    <div class="col-12 col-lg-9">
+        <section class="card border-0 shadow-sm bg-white p-4">
+            <h1 class="h4 mb-3">{{ page.title | escape }}</h1>
+            {% if site.posts.size > 0 %}
+            <ul class="list-unstyled mb-0">
+                {% for post in site.posts %}
+                <li class="mb-2">
+                    <a data-music-navigation href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+                    <time class="small text-muted ml-2" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="text-muted mb-0">{% if page.lang == 'zh-CN' %}暂无文章。{% else %}No posts yet.{% endif %}</p>
+            {% endif %}
+        </section>
+    </div>
+    <div class="col-12 col-lg-3">
+        {% include widgets/music_bar.html %}
+    </div>
+</div>

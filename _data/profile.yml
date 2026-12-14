@@ -1,0 +1,32 @@
+primary_name: "Jian Yu"
+navbar_name: "Jian Yu 虞健"
+positions:
+- name: "Ph.D. Student"
+- name: "Shanghai Jiao Tong University"
+email: "yujian26@sjtu.edu.cn"
+github: xiaoba2
+short_bio: >-
+  <p>Welcome to my homepage! I’m Jian Yu, a first-year Ph.D. student in the School of Mathematical Sciences at Shanghai Jiao Tong University. My Ph.D. supervisor is <a href="https://jliang993.github.io/" target="_blank" rel="noopener">Jingwei Liang</a> at the Institute of Natural Sciences. I received my B.S. in Information and Computing Science from the School of Mathematics at Jilin University in 2026. My current research interests include optimization theory and mathematical formalization. From August to November 2026, I interned with ByteDance’s AI Data and Security Department, where I contributed to training and evaluation datasets for Lean and mathematical reasoning.</p>
+  <p>I’m currently preparing for my first-year Ph.D. course assessments and following developments in AI4Math. My previous research focused on mathematical formalization and autoformalization in optimization. I’ll use this blog to jot down thoughts as they come up.</p>
+  <p>The views expressed on this blog are my own.</p>
+portrait_url: /assets/images/photos/portrait.jpg
+education:
+- name: "Shanghai Jiao Tong University"
+  logo: /assets/images/badges/sjtu.png
+  position: "Ph.D. in Mathematics"
+  date: "Sep. 2026 – Present"
+- name: "Jilin University"
+  logo: /assets/images/badges/jlu-transparent.png
+  dept: "School of Mathematics"
+  position: "B.S. in Information and Computing Science"
+  date: "Sep. 2021 – Jun. 2026"
+experience:
+- name: "ByteDance"
+  logo: /assets/images/badges/bytedance.png
+  position: "AI Data and Security Intern"
+  date: "Aug. – Nov. 2026"
+awards:
+- name: "National Scholarship"
+  date: "2022–2025"
+- name: "Wang Xianghao Scholarship"
+  date: "2026"

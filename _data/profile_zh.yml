@@ -1,0 +1,34 @@
+primary_name: "虞健"
+navbar_name: "Jian Yu 虞健"
+positions:
+- name: "博士生"
+- name: "上海交通大学"
+email: "yujian26@sjtu.edu.cn"
+github: xiaoba2
+short_bio: >-
+  <p>欢迎来到我的个人主页！我是虞健，是上海交通大学数学科学学院的一年级博士生，
+  师从自然科学研究院<a href="https://jliang993.github.io/" target="_blank" rel="noopener">梁经纬</a>老师。我于 2026 年在吉林大学数学学院获得信息与计算科学专业的本科学位。目前的研究方向包括最优化理论和数学形式化。
+  2026 年 8 月至 11 月，我在字节跳动 AI 数据与安全部门实习，参与了面向 Lean 和数学推理的训练与评测数据建设。</p>
+  <p>最近我在准备博一的课程考核，同时积极关注 AI4Math 方向。我过往的研究集中于优化领域的数学（自动）形式化。我将在博客中记录平日的想法。</p>
+  <p>声明：博客中的所有观点仅代表本人立场。</p>
+portrait_url: /assets/images/photos/portrait.jpg
+education:
+- name: "上海交通大学"
+  logo: /assets/images/badges/sjtu.png
+  position: "数学 博士在读"
+  date: "2026.9 – 至今"
+- name: "吉林大学"
+  logo: /assets/images/badges/jlu-transparent.png
+  dept: "数学学院"
+  position: "信息与计算科学 本科"
+  date: "2021.9 – 2026.6"
+experience:
+- name: "字节跳动"
+  logo: /assets/images/badges/bytedance.png
+  position: "AI 数据与安全 实习生"
+  date: "2026.8 – 2026.11"
+awards:
+- name: "国家奖学金"
+  date: "2022–2025"
+- name: "王湘浩奖学金"
+  date: "2026"

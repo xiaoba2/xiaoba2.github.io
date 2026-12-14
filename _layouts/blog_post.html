@@ -1,0 +1,35 @@
+---
+layout: default
+---
+
+        <div class="blog-layout-wrapper">
+            <div class="blog-main">
+                <article class="bg-white shadow-sm rounded-xl p-4 mb-4">
+                    <header class="mb-4">
+                        <h1 class="display-4 mb-3">{{ page.title }}</h1>
+                        <div class="text-muted mb-3">
+                            <i class="fas fa-calendar-alt"></i> {{ page.date | date: "%B %d, %Y" }}
+                            {% if page.tags %}
+                                <span class="ml-3">
+                                    <i class="fas fa-tags"></i>
+                                    {% for tag in page.tags %}
+                                        <span class="badge badge-light">{{ tag }}</span>
+                                    {% endfor %}
+                                </span>
+                            {% endif %}
+                        </div>
+                    </header>
+
+                    <div class="blog-content">
+                        {{ content }}
+                    </div>
+                </article>
+            </div>
+            <div class="blog-toc-sidebar">
+                {% include widgets/music_bar.html %}
+                <nav id="blog-toc" class="blog-toc-nav">
+                    <div class="blog-toc-title">{% if page.lang == "zh-CN" %}目录{% else %}Table of Contents{% endif %}</div>
+                    <ul class="blog-toc-list"></ul>
+                </nav>
+            </div>
+        </div>

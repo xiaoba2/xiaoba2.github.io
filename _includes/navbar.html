@@ -1,0 +1,35 @@
+{% if page.layout == "blog_post" %}{% assign active_page = "Blog" %}{% endif %}
+<nav class="navbar navbar-expand-sm navbar-light fixed-top mb-5 shadow-sm">
+    <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
+        <a class="navbar-brand"><strong>{{site.data.profile.navbar_name}}</strong></a>
+        <div class="site-controls ml-auto mr-2">
+            <button id="theme-toggle" class="site-control" type="button" aria-label="{% if page.lang == 'zh-CN' %}深色模式{% else %}Dark mode{% endif %}" aria-pressed="false" hidden>
+                <img class="theme-sun" src="{{ '/assets/icons/sun.svg' | relative_url }}" alt="" width="20" height="20">
+                <img class="theme-moon" src="{{ '/assets/icons/moon.svg' | relative_url }}" alt="" width="20" height="20">
+            </button>
+            <div class="dropdown">
+                <button id="language-toggle" class="site-control" type="button" data-toggle="dropdown" aria-expanded="false" aria-controls="language-options" aria-label="{% if page.lang == 'zh-CN' %}选择语言：简体中文{% else %}Select language: English{% endif %}">
+                    <img src="{{ '/assets/icons/languages.svg' | relative_url }}" alt="" width="20" height="20">
+                    <span>{% if page.lang == 'zh-CN' %}简体中文{% else %}English{% endif %}</span>
+                </button>
+                <div id="language-options" class="dropdown-menu dropdown-menu-right language-options" aria-labelledby="language-toggle">
+                    <a data-music-navigation class="dropdown-item{% if page.lang == 'zh-CN' %} active{% endif %}" href="{{ page.language_zh | default: '/zh/' | relative_url }}" lang="zh-CN" hreflang="zh-CN"{% if page.lang == 'zh-CN' %} aria-current="true"{% endif %}>简体中文</a>
+                    <a data-music-navigation class="dropdown-item{% unless page.lang == 'zh-CN' %} active{% endunless %}" href="{{ page.language_en | default: '/' | relative_url }}" lang="en" hreflang="en"{% unless page.lang == 'zh-CN' %} aria-current="true"{% endunless %}>English</a>
+                </div>
+            </div>
+        </div>
+        <button class="navbar-toggler" style="font-size: 1em; padding: 0.5em;" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fas fa-map"></i> <span class="navbar-menu-label">Menu</span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+            <ul class="navbar-nav ml-auto">
+                {% for item in site.data.navigation.pages %}
+                <li class="nav-item {% if item.name == page.navbar_title or include.active_page == item.name or active_page == item.name %}active{% endif %}">
+                    <a data-music-navigation class="nav-link" href="{% if page.lang == 'zh-CN' %}{{ item.url_zh | default: item.url | relative_url }}{% else %}{{ item.url | relative_url }}{% endif %}">{% if page.lang == 'zh-CN' %}{{ item.name_zh | default: item.name }}{% else %}{{ item.name }}{% endif %}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</nav>

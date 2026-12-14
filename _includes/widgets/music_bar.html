@@ -1,0 +1,34 @@
+{% assign tracks = site.data.music %}
+{% if tracks.size > 0 %}
+{% assign first_track = tracks | first %}
+{% assign play_label = "Play or pause" %}
+{% assign next_label = "Next track" %}
+{% if page.lang == 'zh-CN' %}
+    {% assign play_label = "播放或暂停" %}
+    {% assign next_label = "下一首" %}
+{% endif %}
+<div class="card border-0 shadow-sm bg-white mt-3 music-bar" data-music-bar hidden>
+    <audio preload="none" src="{{ first_track.file | relative_url | escape }}"></audio>
+    <template data-playlist>
+        {% for track in tracks %}
+        {% assign track_title = track.title %}
+        {% if page.lang == 'zh-CN' %}{% assign track_title = track.title_zh | default: track.title %}{% endif %}
+        <span data-src="{{ track.file | relative_url | escape }}">{{ track_title | escape }}</span>
+        {% endfor %}
+    </template>
+    <div class="music-controls">
+        <button type="button" class="music-button" data-play-label="{{ play_label }}" aria-pressed="false">
+            <span class="fas fa-play music-play" aria-hidden="true"></span>
+            <span class="fas fa-pause music-pause" aria-hidden="true"></span>
+            <span class="music-title" aria-live="polite"><span class="music-title-text"></span></span>
+        </button>
+        {% if tracks.size > 1 %}
+        <button type="button" class="music-next" aria-label="{{ next_label }}" title="{{ next_label }}">
+            <span class="fas fa-step-forward" aria-hidden="true"></span>
+        </button>
+        {% endif %}
+    </div>
+    <p class="small text-muted mb-0 px-3 pb-2" role="status" hidden>{% if page.lang == 'zh-CN' %}音频暂时无法播放。{% else %}The audio could not be played.{% endif %}</p>
+</div>
+<script src="{{ '/assets/js/music-bar.js' | relative_url }}" defer></script>
+{% endif %}

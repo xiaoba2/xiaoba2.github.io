@@ -1,0 +1,12 @@
+pages:
+- name: Home
+  name_zh: 首页
+  url: /
+  url_zh: /zh/
+- name: Research
+  name_zh: 研究
+  url: /publications/
+- name: Blog
+  name_zh: 博客
+  url: /blog/
+  url_zh: /zh/blog/
