@@ -26,7 +26,7 @@
             <ul class="navbar-nav ml-auto">
                 {% for item in site.data.navigation.pages %}
                 <li class="nav-item {% if item.name == page.navbar_title or include.active_page == item.name or active_page == item.name %}active{% endif %}">
-                    <a data-music-navigation class="nav-link" href="{% if page.lang == 'zh-CN' %}{{ item.url_zh | default: item.url | relative_url }}{% else %}{{ item.url | relative_url }}{% endif %}">{% if page.lang == 'zh-CN' %}{{ item.name_zh | default: item.name }}{% else %}{{ item.name }}{% endif %}</a>
+                    <a data-music-navigation{% if item.name == "Blog" %} data-blog-entry{% endif %} class="nav-link" href="{% if page.lang == 'zh-CN' %}{{ item.url_zh | default: item.url | relative_url }}{% else %}{{ item.url | relative_url }}{% endif %}">{% if page.lang == 'zh-CN' %}{{ item.name_zh | default: item.name }}{% else %}{{ item.name }}{% endif %}</a>
                 </li>
                 {% endfor %}
             </ul>

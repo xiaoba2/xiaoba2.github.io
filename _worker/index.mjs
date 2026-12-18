@@ -9,7 +9,8 @@ export default {
             "Vary": "Origin",
         };
 
-        if (new URL(request.url).pathname !== "/visit") {
+        const route = new URL(request.url).pathname;
+        if (route !== "/visit" && route !== "/blog-click") {
             return new Response(null, { status: 404, headers });
         }
         if (request.method !== "POST") {
@@ -42,9 +43,12 @@ export default {
         }
 
         console.log({
-            event: "page_view",
+            event: route === "/visit" ? "page_view" : "blog_click",
             path,
             visitor_ip: request.headers.get("CF-Connecting-IP"),
+            city: request.cf?.city ?? null,
+            region: request.cf?.region ?? null,
+            country: request.cf?.country ?? null,
         });
         return new Response(null, { status: 204, headers });
     },

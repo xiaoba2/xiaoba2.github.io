@@ -1,11 +1,11 @@
 (() => {
     const endpoint = document.currentScript.dataset.endpoint;
 
-    function recordVisit() {
+    function recordEvent(url) {
         const path = window.location.pathname;
         if (/^(?:\/zh)?\/write(?:\/|\.html|$)/.test(path)) return;
 
-        fetch(endpoint, {
+        fetch(url, {
             method: "POST",
             body: path,
             credentials: "omit",
@@ -16,5 +16,12 @@
         });
     }
 
-    recordVisit();
+    recordEvent(endpoint);
+
+    const blogClickEndpoint = new URL("blog-click", endpoint);
+    document.addEventListener("click", (event) => {
+        if (event.target.closest?.("a[data-blog-entry]")) {
+            recordEvent(blogClickEndpoint);
+        }
+    }, true);
 })();
