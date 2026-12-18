@@ -56,5 +56,8 @@
     <script src="{{ '/assets/js/common.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/bubble_visual_hash.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/semantic_scholar_citation_count.js' | relative_url }}"></script>
+    {% if site.visit_endpoint and site.visit_endpoint != empty %}
+    <script defer src="{{ '/assets/js/visits.js' | relative_url }}" data-endpoint="{{ site.visit_endpoint | escape }}"></script>
+    {% endif %}
 </body>
 </html>

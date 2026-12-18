@@ -41,4 +41,5 @@ collections:
   - posts
 
 permalink: pretty
-exclude: [README.md, Gemfile, Gemfile.lock, vendor, node_modules, dist]
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, node_modules, dist, _worker]
+visit_endpoint: "https://personal-page-visits.xiaoba2-site.workers.dev/visit"

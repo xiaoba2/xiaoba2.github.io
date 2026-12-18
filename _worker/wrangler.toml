@@ -1,0 +1,12 @@
+name = "personal-page-visits"
+main = "index.mjs"
+compatibility_date = "2026-12-18"
+preview_urls = false
+
+[vars]
+SITE_ORIGIN = "https://xiaoba2.github.io"
+
+[observability.logs]
+enabled = true
+invocation_logs = false
+head_sampling_rate = 1
